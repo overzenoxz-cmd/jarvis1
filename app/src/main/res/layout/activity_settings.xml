@@ -40,22 +40,10 @@
             android:padding="@dimen/space_4">
 
             <TextView
-                android:id="@+id/labelAccessKey"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:labelFor="@+id/setAccessKey"
-                android:text="@string/label_access_key"
+                android:text="@string/wake_title"
                 android:textAppearance="@style/TextAppearance.Jarvis.Body" />
-
-            <EditText
-                android:id="@+id/setAccessKey"
-                style="@style/Widget.Jarvis.Input"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_2"
-                android:hint="@string/hint_access_key"
-                android:importantForAutofill="no"
-                android:inputType="textNoSuggestions" />
 
             <TextView
                 android:layout_width="match_parent"

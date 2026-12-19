@@ -4,7 +4,7 @@ Asisten suara untuk Android. Sistem hanya aktif setelah kata kunci **"Jarvis"** 
 
 ## Fitur
 
-- Wake word "Jarvis" offline (Picovoice Porcupine) lewat foreground service.
+- Wake word "Jarvis" offline (Vosk, tanpa akun atau API key) lewat foreground service. Model suara kecil (sekitar 40 MB) diunduh otomatis oleh workflow Actions saat build; untuk build lokal di Android Studio, unduh `vosk-model-small-en-us-0.15` dari alphacephei.com/vosk/models dan taruh isinya di `app/src/main/assets/model-en`.
 - UI melayang (overlay) muncul saat dipanggil.
 - Perintah suara: `Jarvis buka <nama app>` dan `Jarvis tutup <nama app>`. Daftar app ditambahkan manual lewat UI.
 - Suara AI: Text-to-Speech Android (bahasa Indonesia, nada berat).
@@ -47,11 +47,10 @@ Alternatif: buka folder ini di Android Studio dan klik Run.
 
 ## Setelah terpasang
 
-1. Daftar gratis di https://console.picovoice.ai dan salin **AccessKey**.
-2. Buka Jarvis > **Pengaturan**: tempel AccessKey, atur password, aktifkan sakelar yang diinginkan.
-3. Beri izin "tampil di atas aplikasi lain" dan aktifkan layanan aksesibilitas Jarvis.
-4. Kembali ke layar utama, **Tambah Aplikasi**, lalu **Aktifkan Jarvis**.
-5. Coba ucapkan: "Jarvis" ... "buka WhatsApp".
+1. Buka Jarvis > **Pengaturan**: atur password dan aktifkan sakelar yang diinginkan (opsional: mode ngobrol).
+2. Beri izin "tampil di atas aplikasi lain" dan aktifkan layanan aksesibilitas Jarvis.
+3. Kembali ke layar utama, **Tambah Aplikasi**, lalu **Aktifkan Jarvis** (pertama kali butuh beberapa detik untuk menyiapkan model suara).
+4. Coba ucapkan: "Jarvis" ... "buka WhatsApp".
 
 ## Struktur kode
 

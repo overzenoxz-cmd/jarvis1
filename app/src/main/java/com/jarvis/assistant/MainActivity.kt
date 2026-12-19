@@ -107,7 +107,6 @@ class MainActivity : AppCompatActivity() {
         statusTitle.text = getString(if (on) R.string.status_on else R.string.status_off)
         statusHint.text = when {
             on -> getString(R.string.status_on_hint)
-            Prefs.accessKey(this).isBlank() -> getString(R.string.access_key_needed)
             else -> getString(R.string.status_off_hint)
         }
         statusDot.setBackgroundResource(if (on) R.drawable.dot_on else R.drawable.dot_off)
@@ -137,11 +136,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun startJarvis() {
-        if (Prefs.accessKey(this).isBlank()) {
-            toast(getString(R.string.access_key_needed))
-            startActivity(Intent(this, SettingsActivity::class.java))
-            return
-        }
         if (!Settings.canDrawOverlays(this)) {
             toast(getString(R.string.overlay_needed))
             startActivity(

@@ -43,7 +43,10 @@
     <string name="section_wake">Kata kunci suara</string>
     <string name="label_access_key">AccessKey Picovoice</string>
     <string name="hint_access_key">Tempel AccessKey di sini</string>
-    <string name="help_access_key">Gratis di console.picovoice.ai. Dibutuhkan agar kata \"Jarvis\" dikenali.</string>
+    <string name="wake_title">Pengenal kata \"Jarvis\" (offline)</string>
+    <string name="help_access_key">Berjalan di HP tanpa akun atau API key. Ucapkan \"Jarvis\" dengan jelas dan tidak terlalu jauh dari HP. Pertama kali dinyalakan, model suara disiapkan dulu beberapa detik.</string>
+    <string name="wake_loading">Menyiapkan model suara… tunggu sebentar.</string>
+    <string name="wake_model_missing">Model suara tidak ditemukan di app. Build ulang lewat GitHub Actions.</string>
 
     <string name="section_security">Keamanan</string>
     <string name="label_old_password">Password lama</string>

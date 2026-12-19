@@ -1,9 +1,5 @@
 package com.jarvis.assistant
 
-import ai.picovoice.porcupine.Porcupine
-import ai.picovoice.porcupine.PorcupineException
-import ai.picovoice.porcupine.PorcupineManager
-import ai.picovoice.porcupine.PorcupineManagerCallback
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -20,9 +16,13 @@ import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
+import org.vosk.Model
+import org.vosk.Recognizer
+import org.vosk.android.SpeechService
+import org.vosk.android.RecognitionListener as VoskListener
 
 /**
- * Service latar depan yang hanya mendengarkan kata kunci "Jarvis" (offline, via Porcupine).
+ * Service latar depan yang hanya mendengarkan kata kunci "Jarvis" (offline, via Vosk).
  * Setelah kata kunci terdeteksi: tampil overlay -> dengar -> perintah bawaan atau jawaban AI -> ucapkan.
  * Di mode ngobrol, Jarvis menunggu pertanyaan lanjutan sampai pengguna diam atau berkata "sudah".
  */
@@ -34,10 +34,20 @@ class JarvisService : Service() {
         const val CHANNEL = "jarvis_channel"
         const val ACTION_STOP = "com.jarvis.assistant.STOP"
         private const val MAX_TURNS = 8
+        private const val SAMPLE_RATE = 16000.0f
+        private const val WAKE_GRAMMAR = "[\"jarvis\", \"[unk]\"]"
     }
 
     private val handler = Handler(Looper.getMainLooper())
-    private var porcupine: PorcupineManager? = null
+
+    // Wake word (Vosk)
+    private var model: Model? = null
+    private var modelLoading = false
+    private var speech: SpeechService? = null
+    private var wakeRecognizer: Recognizer? = null
+    private var wakeFired = false
+
+    // Perintah suara (pengenal suara bawaan Android)
     private var recognizer: SpeechRecognizer? = null
     private lateinit var tts: TtsManager
     private lateinit var overlay: OverlayView
@@ -89,42 +99,108 @@ class JarvisService : Service() {
             .build()
     }
 
+    // ---------------- Wake word (Vosk) ----------------
+
     private fun startWakeWord() {
-        porcupine?.let {
-            try {
-                it.start()
-            } catch (_: PorcupineException) {
-            }
+        val m = model
+        if (m == null) {
+            loadModel()
             return
         }
-        val key = Prefs.accessKey(this)
-        if (key.isBlank()) {
-            Toast.makeText(this, R.string.access_key_needed, Toast.LENGTH_LONG).show()
-            stopSelf()
-            return
-        }
+        if (speech != null) return
         try {
-            porcupine = PorcupineManager.Builder()
-                .setAccessKey(key)
-                .setKeyword(Porcupine.BuiltInKeyword.JARVIS)
-                .build(this, PorcupineManagerCallback { handler.post { onWakeWord() } })
-            porcupine?.start()
-        } catch (e: PorcupineException) {
-            Toast.makeText(this, "Porcupine: ${e.message}", Toast.LENGTH_LONG).show()
+            val rec = Recognizer(m, SAMPLE_RATE, WAKE_GRAMMAR)
+            val s = SpeechService(rec, SAMPLE_RATE)
+            wakeFired = false
+            wakeRecognizer = rec
+            speech = s
+            s.startListening(wakeListener)
+        } catch (e: Exception) {
+            stopWakeWord()
+            Toast.makeText(this, "Wake word: ${e.message}", Toast.LENGTH_LONG).show()
             stopSelf()
         }
     }
 
-    private fun onWakeWord() {
+    private fun loadModel() {
+        if (modelLoading) return
+        modelLoading = true
+        Toast.makeText(this, R.string.wake_loading, Toast.LENGTH_SHORT).show()
+        val appCtx = applicationContext
+        Thread {
+            val result = runCatching {
+                val path = ModelInstaller.install(appCtx)
+                Model(path)
+            }
+            handler.post {
+                modelLoading = false
+                result.fold(
+                    onSuccess = { m ->
+                        if (running) {
+                            model = m
+                            startWakeWord()
+                        } else {
+                            m.close()
+                        }
+                    },
+                    onFailure = {
+                        Toast.makeText(this, R.string.wake_model_missing, Toast.LENGTH_LONG).show()
+                        stopSelf()
+                    }
+                )
+            }
+        }.start()
+    }
+
+    private fun stopWakeWord() {
         try {
-            porcupine?.stop()
-        } catch (_: PorcupineException) {
+            speech?.stop()
+            speech?.shutdown()
+        } catch (_: Exception) {
         }
+        speech = null
+        try {
+            wakeRecognizer?.close()
+        } catch (_: Exception) {
+        }
+        wakeRecognizer = null
+    }
+
+    private val wakeListener = object : VoskListener {
+        override fun onPartialResult(hypothesis: String?) {
+            detect(hypothesis)
+        }
+
+        override fun onResult(hypothesis: String?) {
+            detect(hypothesis)
+        }
+
+        override fun onFinalResult(hypothesis: String?) {}
+        override fun onTimeout() {}
+        override fun onError(exception: Exception?) {
+            handler.post {
+                stopWakeWord()
+                handler.postDelayed({ if (running) startWakeWord() }, 1500)
+            }
+        }
+
+        private fun detect(h: String?) {
+            if (h != null && !wakeFired && h.contains("jarvis", ignoreCase = true)) {
+                wakeFired = true
+                handler.post { onWakeWord() }
+            }
+        }
+    }
+
+    private fun onWakeWord() {
+        stopWakeWord() // lepas mikrofon sebelum pengenal suara bawaan dipakai
         ending = false
         turns = 0
         overlay.show(getString(R.string.overlay_listening))
         tts.speak("Ya?") { handler.post { listen() } }
     }
+
+    // ---------------- Dengar perintah ----------------
 
     private fun listen() {
         if (!SpeechRecognizer.isRecognitionAvailable(this)) {
@@ -238,12 +314,12 @@ class JarvisService : Service() {
         running = false
         aiToken++
         handler.removeCallbacksAndMessages(null)
+        stopWakeWord()
         try {
-            porcupine?.stop()
-            porcupine?.delete()
+            model?.close()
         } catch (_: Exception) {
         }
-        porcupine = null
+        model = null
         recognizer?.destroy()
         recognizer = null
         tts.shutdown()

@@ -30,7 +30,6 @@ class SettingsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
 
-        val accessKey = findViewById<EditText>(R.id.setAccessKey)
         val oldPassword = findViewById<EditText>(R.id.setOldPassword)
         val password = findViewById<EditText>(R.id.setPassword)
         val password2 = findViewById<EditText>(R.id.setPassword2)
@@ -44,7 +43,6 @@ class SettingsActivity : AppCompatActivity() {
         aiModel = findViewById(R.id.setAiModel)
         aiKeyHelp = findViewById(R.id.aiKeyHelp)
 
-        accessKey.setText(Prefs.accessKey(this))
         swLock.isChecked = Prefs.lockUiEnabled(this)
         swBio.isChecked = Prefs.biometricEnabled(this)
         swChat.isChecked = Prefs.chatEnabled(this)
@@ -106,7 +104,6 @@ class SettingsActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            Prefs.setAccessKey(this, accessKey.text.toString())
             Prefs.setLockUiEnabled(this, swLock.isChecked)
             Prefs.setBiometricEnabled(this, swBio.isChecked)
             Prefs.setChatEnabled(this, swChat.isChecked)

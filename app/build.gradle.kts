@@ -34,6 +34,8 @@ dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.biometric:biometric:1.1.0")
-    // Wake word "Jarvis" (offline). Butuh AccessKey gratis dari console.picovoice.ai
-    implementation("ai.picovoice:porcupine-android:3.0.2")
+    // Wake word "Jarvis" offline (Vosk), tanpa akun atau API key.
+    // Model suara (assets/model-en) diunduh otomatis oleh workflow GitHub Actions.
+    implementation("net.java.dev.jna:jna:5.13.0@aar")
+    implementation("com.alphacephei:vosk-android:0.3.47")
 }
