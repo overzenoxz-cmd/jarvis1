@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_4">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings"
+            android:textAppearance="@style/TextAppearance.Jarvis.Headline" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_subtitle"
+            android:textAppearance="@style/TextAppearance.Jarvis.Caption" />
+
+        <!-- Kata kunci suara -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_6"
+            android:text="@string/section_wake"
+            android:textAppearance="@style/TextAppearance.Jarvis.Section" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_2"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="@dimen/space_4">
+
+            <TextView
+                android:id="@+id/labelAccessKey"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:labelFor="@+id/setAccessKey"
+                android:text="@string/label_access_key"
+                android:textAppearance="@style/TextAppearance.Jarvis.Body" />
+
+            <EditText
+                android:id="@+id/setAccessKey"
+                style="@style/Widget.Jarvis.Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2"
+                android:hint="@string/hint_access_key"
+                android:importantForAutofill="no"
+                android:inputType="textNoSuggestions" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2"
+                android:text="@string/help_access_key"
+                android:textAppearance="@style/TextAppearance.Jarvis.Caption" />
+        </LinearLayout>
+
+        <!-- Mode ngobrol -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_6"
+            android:text="@string/section_ai"
+            android:textAppearance="@style/TextAppearance.Jarvis.Section" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_2"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="@dimen/space_4">
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/swChat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/touch_min"
+                android:text="@string/sw_chat"
+                android:textAppearance="@style/TextAppearance.Jarvis.Body" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sw_chat_desc"
+                android:textAppearance="@style/TextAppearance.Jarvis.Caption" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:text="@string/label_provider"
+                android:textAppearance="@style/TextAppearance.Jarvis.Body" />
+
+            <RadioGroup
+                android:id="@+id/rgProvider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <androidx.appcompat.widget.AppCompatRadioButton
+                    android:id="@+id/rbClaude"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/touch_min"
+                    android:text="@string/provider_claude"
+                    android:textAppearance="@style/TextAppearance.Jarvis.Body" />
+
+                <androidx.appcompat.widget.AppCompatRadioButton
+                    android:id="@+id/rbGemini"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/touch_min"
+                    android:text="@string/provider_gemini"
+                    android:textAppearance="@style/TextAppearance.Jarvis.Body" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_3"
+                android:labelFor="@+id/setAiKey"
+                android:text="@string/label_ai_key"
+                android:textAppearance="@style/TextAppearance.Jarvis.Body" />
+
+            <EditText
+                android:id="@+id/setAiKey"
+                style="@style/Widget.Jarvis.Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2"
+                android:hint="@string/hint_ai_key"
+                android:importantForAutofill="no"
+                android:inputType="textPassword" />
+
+            <TextView
+                android:id="@+id/aiKeyHelp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2"
+                android:textAppearance="@style/TextAppearance.Jarvis.Caption" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:labelFor="@+id/setAiModel"
+                android:text="@string/label_ai_model"
+                android:textAppearance="@style/TextAppearance.Jarvis.Body" />
+
+            <EditText
+                android:id="@+id/setAiModel"
+                style="@style/Widget.Jarvis.Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2"
+                android:importantForAutofill="no"
+                android:inputType="textNoSuggestions" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_3"
+                android:text="@string/help_ai_privacy"
+                android:textAppearance="@style/TextAppearance.Jarvis.Caption" />
+        </LinearLayout>
+
+        <!-- Keamanan -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_6"
+            android:text="@string/section_security"
+            android:textAppearance="@style/TextAppearance.Jarvis.Section" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_2"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="@dimen/space_4">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:labelFor="@+id/setOldPassword"
+                android:text="@string/label_old_password"
+                android:textAppearance="@style/TextAppearance.Jarvis.Body" />
+
+            <EditText
+                android:id="@+id/setOldPassword"
+                style="@style/Widget.Jarvis.Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2"
+                android:hint="@string/hint_old_password"
+                android:importantForAutofill="no"
+                android:inputType="textPassword" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:labelFor="@+id/setPassword"
+                android:text="@string/label_new_password"
+                android:textAppearance="@style/TextAppearance.Jarvis.Body" />
+
+            <EditText
+                android:id="@+id/setPassword"
+                style="@style/Widget.Jarvis.Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2"
+                android:hint="@string/hint_new_password"
+                android:importantForAutofill="no"
+                android:inputType="textPassword" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:labelFor="@+id/setPassword2"
+                android:text="@string/label_repeat_password"
+                android:textAppearance="@style/TextAppearance.Jarvis.Body" />
+
+            <EditText
+                android:id="@+id/setPassword2"
+                style="@style/Widget.Jarvis.Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2"
+                android:hint="@string/hint_repeat_password"
+                android:importantForAutofill="no"
+                android:inputType="textPassword" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/swLockUi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_6"
+                android:minHeight="@dimen/touch_min"
+                android:text="@string/sw_lock_ui"
+                android:textAppearance="@style/TextAppearance.Jarvis.Body" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sw_lock_ui_desc"
+                android:textAppearance="@style/TextAppearance.Jarvis.Caption" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/swBiometric"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_3"
+                android:minHeight="@dimen/touch_min"
+                android:text="@string/sw_biometric"
+                android:textAppearance="@style/TextAppearance.Jarvis.Body" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sw_biometric_desc"
+                android:textAppearance="@style/TextAppearance.Jarvis.Caption" />
+        </LinearLayout>
+
+        <!-- Izin khusus -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_6"
+            android:text="@string/section_permissions"
+            android:textAppearance="@style/TextAppearance.Jarvis.Section" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_2"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="@dimen/space_4">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/perm_overlay"
+                    android:textAppearance="@style/TextAppearance.Jarvis.Body" />
+
+                <TextView
+                    android:id="@+id/statusOverlay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Jarvis.Caption" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/perm_overlay_desc"
+                android:textAppearance="@style/TextAppearance.Jarvis.Caption" />
+
+            <Button
+                android:id="@+id/btnOverlay"
+                style="@style/Widget.Jarvis.Button.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_3"
+                android:text="@string/perm_open_settings" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_6"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/perm_access"
+                    android:textAppearance="@style/TextAppearance.Jarvis.Body" />
+
+                <TextView
+                    android:id="@+id/statusAccessibility"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Jarvis.Caption" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/perm_access_desc"
+                android:textAppearance="@style/TextAppearance.Jarvis.Caption" />
+
+            <Button
+                android:id="@+id/btnAccessibility"
+                style="@style/Widget.Jarvis.Button.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_3"
+                android:text="@string/perm_open_settings" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSave"
+            style="@style/Widget.Jarvis.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_6"
+            android:layout_marginBottom="@dimen/space_4"
+            android:text="@string/save" />
+    </LinearLayout>
+</ScrollView>

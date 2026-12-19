@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jarvis</string>
+    <string name="tagline">Asisten suara untuk HP-mu</string>
+
+    <!-- Status -->
+    <string name="status_on">Aktif</string>
+    <string name="status_off">Nonaktif</string>
+    <string name="status_on_hint">Ucapkan \"Jarvis\" lalu sebut perintahmu.</string>
+    <string name="status_off_hint">Ketuk Aktifkan agar Jarvis mulai menunggu kata kunci.</string>
+    <string name="start_jarvis">Aktifkan Jarvis</string>
+    <string name="stop_jarvis">Matikan Jarvis</string>
+
+    <!-- Daftar aplikasi -->
+    <string name="apps_header">Aplikasi</string>
+    <string name="apps_hint">Ketuk aplikasi untuk mengunci atau menghapus.</string>
+    <string name="apps_empty">Belum ada aplikasi.\nKetuk \"Tambah aplikasi\" lalu ucapkan \"Jarvis, buka …\".</string>
+    <string name="add_app">Tambah aplikasi</string>
+    <string name="settings">Pengaturan</string>
+    <string name="pick_app">Pilih aplikasi</string>
+    <string name="protect">Kunci (butuh verifikasi)</string>
+    <string name="unprotect">Buka kunci</string>
+    <string name="delete">Hapus</string>
+    <string name="locked_label">Dikunci</string>
+
+    <!-- Pesan -->
+    <string name="set_password_first">Atur password dulu di Pengaturan.</string>
+    <string name="access_key_needed">Isi AccessKey Picovoice di Pengaturan dulu.</string>
+    <string name="overlay_needed">Izinkan \"tampil di atas aplikasi lain\", lalu aktifkan lagi.</string>
+    <string name="perm_needed">Izin mikrofon diperlukan.</string>
+
+    <!-- Verifikasi -->
+    <string name="verify_title">Verifikasi identitas</string>
+    <string name="verify_subtitle">Masukkan password atau gunakan sidik jari / wajah.</string>
+    <string name="password_hint">Password</string>
+    <string name="unlock">Buka</string>
+    <string name="use_biometric">Gunakan sidik jari / wajah</string>
+    <string name="use_password">Pakai password</string>
+    <string name="wrong_password">Password salah. Coba lagi.</string>
+
+    <!-- Pengaturan -->
+    <string name="settings_subtitle">Atur kata kunci suara, keamanan, dan izin.</string>
+    <string name="section_wake">Kata kunci suara</string>
+    <string name="label_access_key">AccessKey Picovoice</string>
+    <string name="hint_access_key">Tempel AccessKey di sini</string>
+    <string name="help_access_key">Gratis di console.picovoice.ai. Dibutuhkan agar kata \"Jarvis\" dikenali.</string>
+
+    <string name="section_security">Keamanan</string>
+    <string name="label_old_password">Password lama</string>
+    <string name="hint_old_password">Kosongkan jika belum punya password</string>
+    <string name="label_new_password">Password baru</string>
+    <string name="hint_new_password">Minimal 6 karakter</string>
+    <string name="label_repeat_password">Ulangi password baru</string>
+    <string name="hint_repeat_password">Ketik ulang password baru</string>
+    <string name="sw_lock_ui">Kunci layar beranda Jarvis</string>
+    <string name="sw_lock_ui_desc">Minta verifikasi setiap kali Jarvis dibuka.</string>
+    <string name="sw_biometric">Pakai sidik jari / wajah</string>
+    <string name="sw_biometric_desc">Memakai biometrik yang sudah terdaftar di HP. Password tetap jadi cadangan.</string>
+
+    <string name="section_permissions">Izin khusus</string>
+    <string name="perm_overlay">Tampil di atas aplikasi lain</string>
+    <string name="perm_overlay_desc">Agar tampilan Jarvis muncul saat dipanggil.</string>
+    <string name="perm_access">Layanan aksesibilitas</string>
+    <string name="perm_access_desc">Hanya untuk perintah \"tutup\" (kembali ke beranda).</string>
+    <string name="perm_open_settings">Buka pengaturan</string>
+    <string name="perm_on">✓ Aktif</string>
+    <string name="perm_off">Belum aktif</string>
+
+    <!-- Mode ngobrol -->
+    <string name="section_ai">Mode ngobrol (otak AI)</string>
+    <string name="sw_chat">Aktifkan mode ngobrol</string>
+    <string name="sw_chat_desc">Ucapan yang bukan perintah akan dijawab AI. Setelah menjawab, Jarvis menunggu pertanyaan lanjutan; ucapkan \"sudah\" untuk berhenti.</string>
+    <string name="label_provider">Penyedia AI</string>
+    <string name="provider_claude">Claude (Anthropic)</string>
+    <string name="provider_gemini">Gemini (Google)</string>
+    <string name="label_ai_key">API key</string>
+    <string name="hint_ai_key">Tempel API key di sini</string>
+    <string name="help_key_claude">Dapatkan di console.anthropic.com. Berbayar: isi saldo dulu.</string>
+    <string name="help_key_gemini">Dapatkan di aistudio.google.com. Ada paket gratis.</string>
+    <string name="label_ai_model">Nama model (opsional)</string>
+    <string name="help_ai_privacy">Suara dikenali oleh layanan suara Google. Teks percakapan dikirim ke penyedia AI yang kamu pilih. API key disimpan di HP ini.</string>
+    <string name="ai_key_required">Isi API key dulu untuk mode ngobrol.</string>
+
+    <!-- Percakapan -->
+    <string name="overlay_listening">Ya, saya mendengarkan…</string>
+    <string name="overlay_listening_short">Mendengarkan…</string>
+    <string name="overlay_thinking">Berpikir…</string>
+    <string name="speech_unavailable">Pengenalan suara tidak tersedia di perangkat ini.</string>
+    <string name="reply_welcome">Sama-sama.</string>
+    <string name="cmd_unknown">Maaf, saya belum mengerti. Aktifkan mode ngobrol di Pengaturan untuk pertanyaan bebas.</string>
+    <string name="ai_generic_error">Maaf, terjadi kesalahan saat menghubungi AI.</string>
+
+    <string name="save">Simpan</string>
+    <string name="settings_saved">Pengaturan disimpan.</string>
+    <string name="password_short">Password minimal 6 karakter.</string>
+    <string name="password_mismatch">Konfirmasi password tidak sama.</string>
+    <string name="old_password_wrong">Password lama salah.</string>
+    <string name="accessibility_desc">Dipakai Jarvis untuk perintah \"tutup aplikasi\" (kembali ke beranda).</string>
+</resources>
